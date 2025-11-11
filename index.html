@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Paradise Food Hub</title>
+  <style>
+    :root{
+      --bg:#0f1724;
+      --card:#0b1220;
+      --accent:#ffb703;
+      --muted:#94a3b8;
+      --white:#f8fafc;
+      --glass: rgba(255,255,255,0.03);
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      background:linear-gradient(180deg,#061124 0%, #08172a 100%), url('') center/cover no-repeat;
+      color:var(--white);
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:2rem;
+    }
+    .wrap{
+      width:100%;
+      max-width:1100px;
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:16px;
+      box-shadow: 0 8px 30px rgba(2,6,23,0.7);
+      overflow:hidden;
+      display:grid;
+      grid-template-columns: 260px 1fr;
+      gap:0;
+      min-height:600px;
+    }
+
+    /* Sidebar */
+    .sidebar{
+      background:linear-gradient(180deg, #071026, #071526);
+      padding:28px 20px;
+      display:flex;
+      flex-direction:column;
+      gap:18px;
+      align-items:flex-start;
+    }
+    .brand{
+      font-weight:800;
+      letter-spacing:0.6px;
+      font-size:20px;
+      display:flex;
+      gap:10px;
+      align-items:center;
+    }
+    .logo{
+      width:44px;height:44px;border-radius:8px;background:var(--accent);display:grid;place-items:center;color:#08121a;font-weight:800;
+      box-shadow: 0 6px 18px rgba(255,183,3,0.18);
+    }
+    nav{display:flex;flex-direction:column;gap:8px;margin-top:8px;width:100%}
+    .nav-btn{
+      width:100%;
+      text-align:left;
+      padding:12px 14px;border-radius:10px;border:1px solid transparent;
+      background:transparent;color:var(--white);cursor:pointer;font-weight:600;
+      transition:all .18s;
+    }
+    .nav-btn:hover{transform:translateX(6px);opacity:0.95}
+    .nav-btn.active{background:linear-gradient(90deg, rgba(255,183,3,0.12), rgba(255,183,3,0.06));border-color:rgba(255,183,3,0.08);box-shadow: 0 6px 18px rgba(0,0,0,0.45)}
+    .muted{color:var(--muted);font-size:13px;margin-top:auto}
+
+    /* Main content */
+    .main{
+      padding:32px;
+      display:flex;
+      flex-direction:column;
+      gap:18px;
+    }
+    header h1{margin:0;font-size:22px;}
+    .card{
+      background:var(--card);
+      border-radius:12px;
+      padding:18px;
+      border:1px solid rgba(255,255,255,0.03);
+    }
+
+    /* HOME */
+    .home-hero{
+      display:flex;gap:18px;align-items:center;
+      flex-wrap:wrap;
+    }
+    .home-photo{
+      width:360px;height:220px;border-radius:10px;overflow:hidden;background:linear-gradient(180deg,#112233,#0b1a2a);
+      display:grid;place-items:center;border:1px solid rgba(255,255,255,0.03);
+    }
+    .home-photo img{width:100%;height:100%;object-fit:cover;display:block}
+    .welcome-text{max-width:520px}
+    .welcome-text p{margin:0;color:var(--muted)}
+
+    /* MENU */
+    .menu-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
+    .menu-item{background:var(--glass);padding:12px;border-radius:10px;cursor:pointer;border:1px dashed rgba(255,255,255,0.02)}
+    .menu-item h4{margin:0 0 6px 0}
+    .price{font-weight:700;color:var(--accent)}
+
+    /* ORDER */
+    form .row{display:flex;gap:12px;flex-wrap:wrap}
+    label{display:block;margin-bottom:6px;color:var(--muted);font-size:13px}
+    input[type="text"], input[type="email"], input[type="tel"], select, textarea{
+      width:100%;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);
+      background:transparent;color:var(--white);
+    }
+    .small{width:180px}
+    .pay-opts{display:flex;gap:12px;align-items:center}
+    .btn{
+      background:var(--accent);color:#07121a;padding:10px 14px;border-radius:10px;border:0;font-weight:700;cursor:pointer;
+    }
+    .btn.ghost{background:transparent;color:var(--white);border:1px solid rgba(255,255,255,0.04)}
+    .success{background:linear-gradient(90deg,#044e43,#076b5b);padding:10px;border-radius:8px;color:#dff8f2}
+
+    /* QR */
+    .qr-placeholder{width:220px;height:220px;border-radius:10px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));display:grid;place-items:center;border:1px dashed rgba(255,255,255,0.04)}
+    .qr-placeholder img{width:90%;height:90%;object-fit:contain}
+
+    /* CONTACTS */
+    .contacts-list{display:flex;flex-direction:column;gap:8px}
+    a.link{color:var(--accent);font-weight:700;text-decoration:none}
+
+    /* ABOUT */
+    .about-promo{font-size:16px;line-height:1.45;color:var(--muted)}
+
+    footer{font-size:13px;color:var(--muted);margin-top:8px}
+
+    /* Responsive */
+    @media (max-width:870px){
+      .wrap{grid-template-columns:1fr;min-height:unset}
+      .sidebar{flex-direction:row;gap:10px;overflow:auto;padding:12px}
+      nav{flex-direction:row;gap:6px}
+      .main{padding:18px}
+      .home-photo{width:100%;height:180px}
+      .qr-placeholder{width:160px;height:160px}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap" role="application" aria-label="Paradise Food Hub app">
+    <aside class="sidebar" aria-hidden="false">
+      <div class="brand">
+        <div class="logo">PF</div>
+        <div>
+          PARADISE<br><small style="color:var(--muted);font-weight:700">FOOD HUB</small>
+        </div>
+      </div>
+
+      <nav role="navigation" aria-label="Main navigation">
+        <button class="nav-btn active" data-section="home">HOME</button>
+        <button class="nav-btn" data-section="menu">MENU</button>
+        <button class="nav-btn" data-section="order">ORDER</button>
+        <button class="nav-btn" data-section="contacts">CONTACTS</button>
+        <button class="nav-btn" data-section="about">ABOUT</button>
+      </nav>
+
+      <div class="muted">Open for deliveries across Lesotho • +266 63948920</div>
+    </aside>
+
+    <main class="main">
+      <!-- HOME -->
+      <section id="home" class="card section" aria-labelledby="homeTitle">
+        <header>
+          <h1 id="homeTitle">Welcome to Paradise Food Hub</h1>
+        </header>
+
+        <div class="home-hero" style="margin-top:12px;">
+          <div class="home-photo" aria-hidden="false">
+            <!-- ENTER YOUR HOME PHOTO BELOW: replace src with your image path or URL -->
+            <img id="homeImage" src="https://images.unsplash.com/photo-1604908177522-7b7d04b2ff3b?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="Paradise Food Hub featured">
+          </div>
+
+          <div class="welcome-text">
+            <h3 style="margin:0 0 8px 0;">...Welcome! Fresh, fast & full of flavor.</h3>
+            <p>Order your favorite meals and get delivery anywhere in Lesotho. Click MENU to see what’s hot, then ORDER — we accept Cash or MPESA.</p>
+            <div style="margin-top:12px">
+              <button class="btn" onclick="showSection('menu')">See Menu</button>
+              <button class="btn ghost" onclick="showSection('order')">Order Now</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MENU -->
+      <section id="menu" class="card section" style="display:none;" aria-labelledby="menuTitle">
+        <header><h1 id="menuTitle">Menu</h1></header>
+        <p style="color:var(--muted);margin:6px 0 12px 0">Tap any item to prefill it in the order form.</p>
+
+        <div class="menu-grid" id="menuGrid">
+          <!-- Menu entries inserted by JS -->
+        </div>
+      </section>
+
+      <!-- ORDER -->
+      <section id="order" class="card section" style="display:none;" aria-labelledby="orderTitle">
+        <header><h1 id="orderTitle">Place Order</h1></header>
+        <p style="color:var(--muted);margin:6px 0 12px 0">Fill in your details and choose payment method.</p>
+
+        <form id="orderForm" class="card" style="padding:16px;background:transparent;border:0">
+          <div class="row" style="margin-bottom:12px;">
+            <div style="flex:1;min-width:200px">
+              <label for="email">Email</label>
+              <input id="email" type="email" placeholder="you@example.com" required>
+            </div>
+
+            <div style="flex:1;min-width:200px">
+              <label for="location">Location / Delivery Address</label>
+              <input id="location" type="text" placeholder="Street, City / Landmark" required>
+            </div>
+          </div>
+
+          <div class="row" style="margin-bottom:12px;">
+            <div style="flex:0 0 220px">
+              <label for="phone">Contact (+266)</label>
+              <input id="phone" type="tel" placeholder="63948920" pattern="[0-9]{7,9}" required>
+              <small style="color:var(--muted)">Enter local number after +266 (e.g., 63948920)</small>
+            </div>
+
+            <div style="flex:1">
+              <label for="foodName">Food Name (from MENU)</label>
+              <input id="foodName" type="text" placeholder="KOTA (e.g., Cheese KOTA)" required>
+            </div>
+          </div>
+
+          <div style="margin-bottom:12px">
+            <label>Payment Method</label>
+            <div class="pay-opts">
+              <label><input type="radio" name="payment" value="cash" checked> Cash</label>
+              <label><input type="radio" name="payment" value="mpesa"> MPESA</label>
+            </div>
+          </div>
+
+          <div style="display:flex;gap:18px;align-items:flex-start;">
+            <div>
+              <label>MPESA QR (visible if MPESA chosen)</label>
+              <div class="qr-placeholder" id="qrBox" aria-hidden="true" title="Replace this with your MPESA QR">
+                <!-- Placeholder QR - replace src with your actual QR image -->
+                <img id="qrImg" src="https://via.placeholder.com/400x400.png?text=MPESA+QR" alt="MPESA QR placeholder">
+              </div>
+              <div style="margin-top:8px">
+                <input id="qrUpload" type="file" accept="image/*" style="display:none">
+                <button type="button" class="btn ghost" onclick="document.getElementById('qrUpload').click()">Replace QR</button>
+                <small style="display:block;color:var(--muted);margin-top:6px">Click to upload your MPESA QR image (admin)</small>
+              </div>
+            </div>
+
+            <div style="flex:1">
+              <label for="notes">Notes (optional)</label>
+              <textarea id="notes" rows="5" placeholder="Extra sauce, delivery instructions..."></textarea>
+
+              <div style="margin-top:12px;display:flex;gap:8px;">
+                <button type="submit" class="btn">Submit Order</button>
+                <button type="button" class="btn ghost" onclick="resetForm()">Clear</button>
+              </div>
+
+              <div id="submitResult" style="margin-top:12px"></div>
+            </div>
+          </div>
+        </form>
+      </section>
+
+      <!-- CONTACTS -->
+      <section id="contacts" class="card section" style="display:none;" aria-labelledby="contactsTitle">
+        <header><h1 id="contactsTitle">Contacts</h1></header>
+        <div class="contacts-list" style="margin-top:12px">
+          <div class="card" style="display:flex;justify-content:space-between;align-items:center">
+            <div>
+              <strong>Phone / WhatsApp</strong><br>
+              <span style="color:var(--muted)">+266 63948920 / 59083800</span>
+            </div>
+            <div>
+              <!-- WhatsApp direct message link using the first number (without +) -->
+              <a class="link" id="waLink" href="https://wa.me/26663948920?text=Hello%20Paradise%20Food%20Hub%20I%20want%20to%20place%20an%20order" target="_blank" rel="noopener">Message on WhatsApp</a>
+            </div>
+          </div>
+
+          <div class="card" style="display:flex;justify-content:space-between;align-items:center">
+            <div>
+              <strong>Facebook</strong><br>
+              <span style="color:var(--muted)">ParadiseFoodHub</span>
+            </div>
+            <div>
+              <a class="link" id="fbLink" href="https://www.facebook.com/ParadiseFoodHub" target="_blank" rel="noopener">Open Facebook</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ABOUT -->
+      <section id="about" class="card section" style="display:none;" aria-labelledby="aboutTitle">
+        <header><h1 id="aboutTitle">About Paradise Food Hub</h1></header>
+        <div style="margin-top:12px" class="about-promo">
+          <p><strong>Try our KOTA — the heartbeat of Lesotho street food!</strong></p>
+          <p>Hand-stacked, loaded with fresh ingredients and coated in our secret sauce. Each KOTA is built for flavor: crisp rolls, perfectly grilled meats or veggie fillings, melty cheese, and toppings that make every bite sing. Fast delivery, friendly service, and portion sizes that satisfy.</p>
+          <p><strong>Special today:</strong> Order a KOTA and get a free small drink when you choose delivery. Click ORDER to make it yours — Paradise delivers the taste you’ll come back for.</p>
+        </div>
+      </section>
+
+      <footer>© <span id="year"></span> Paradise Food Hub — Fresh • Fast • Local</footer>
+    </main>
+  </div>
+
+  <script>
+    // Data: menu items (edit as you like)
+    const menuItems = [
+      { name: "Classic KOTA (Egg + Cheese)", price: "M10" },
+      { name: "Cheese KOTA", price: "M12" },
+      { name: "Chicken KOTA", price: "M15" },
+      { name: "Beef KOTA", price: "M16" },
+      { name: "Veggie KOTA", price: "M11" },
+      { name: "Fries (Side)", price: "M6" },
+      { name: "Grilled Chicken Plate", price: "M25" },
+      { name: "Sodas / Drinks", price: "M4" }
+    ];
+
+    // Fill menu UI
+    function buildMenu(){
+      const grid = document.getElementById('menuGrid');
+      grid.innerHTML = '';
+      menuItems.forEach(item=>{
+        const el = document.createElement('div');
+        el.className = 'menu-item';
+        el.tabIndex = 0;
+        el.innerHTML = `<h4>${item.name}</h4><div class="price">${item.price}</div>`;
+        el.onclick = ()=> {
+          document.getElementById('foodName').value = item.name;
+          showSection('order');
+          // focus email for quick order
+          setTimeout(()=>document.getElementById('email').focus(),200);
+        };
+        el.onkeypress = (e)=>{ if(e.key === 'Enter') el.click(); };
+        grid.appendChild(el);
+      });
+    }
+    buildMenu();
+
+    // Navigation
+    const navBtns = document.querySelectorAll('.nav-btn');
+    function showSection(id){
+      document.querySelectorAll('.section').forEach(s=> s.style.display = (s.id === id ? 'block' : 'none'));
+      navBtns.forEach(b=>{
+        b.classList.toggle('active', b.dataset.section === id);
+      });
+      // accessibility focus
+      setTimeout(()=>document.getElementById(id)?.focus?.(),150);
+    }
+    navBtns.forEach(b => b.addEventListener('click', ()=> showSection(b.dataset.section)));
+
+    // Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Payment radio logic (show/hide qr)
+    function updatePaymentView(){
+      const mpesa = document.querySelector('input[name="payment"]:checked')?.value === 'mpesa';
+      const qrBox = document.getElementById('qrBox');
+      qrBox.style.display = mpesa ? 'grid' : 'none';
+      qrBox.setAttribute('aria-hidden', !mpesa);
+    }
+    document.querySelectorAll('input[name="payment"]').forEach(r => r.addEventListener('change', updatePaymentView));
+    updatePaymentView();
+
+    // Replace QR upload (admin)
+    const qrUpload = document.getElementById('qrUpload');
+    qrUpload.addEventListener('change', function(){
+      const f = this.files[0];
+      if(!f) return;
+      const url = URL.createObjectURL(f);
+      document.getElementById('qrImg').src = url;
+      alert('MPESA QR replaced locally. For production, upload a permanent image and change the src in the HTML.');
+    });
+
+    // Order form handling (client-side only)
+    const orderForm = document.getElementById('orderForm');
+    orderForm.addEventListener('submit', function(e){
+      e.preventDefault();
+      const email = document.getElementById('email').value.trim();
+      const location = document.getElementById('location').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const food = document.getElementById('foodName').value.trim();
+      const notes = document.getElementById('notes').value.trim();
+      const payment = document.querySelector('input[name="payment"]:checked').value;
+
+      // basic validation
+      if(!email || !location || !phone || !food){
+        showResult('Please complete all required fields (email, location, contact, food).', false);
+        return;
+      }
+      if(!/^\d{7,9}$/.test(phone)){
+        showResult('Please enter a valid local phone number (7-9 digits) after +266.', false);
+        return;
+      }
+
+      // Build a shareable summary (could be sent to server)
+      const orderText = `New order
+Email: ${email}
+Contact: +266 ${phone}
+Location: ${location}
+Food: ${food}
+Payment: ${payment.toUpperCase()}
+Notes: ${notes || '—'}`;
+
+      // For now: show summary and link to WhatsApp to send to admin if user wants
+      showResult('Order ready! You can send this order to Paradise Food Hub via WhatsApp or wait for confirmation.', true);
+
+      // Create WA send link to business to prefill message
+      const waNumber = '26663948920'; // admin WhatsApp number without +
+      const pre = encodeURIComponent(orderText);
+      const waUrl = `https://wa.me/${waNumber}?text=${pre}`;
+      const resultDiv = document.getElementById('submitResult');
+      resultDiv.innerHTML += `<div style="margin-top:8px"><a class="btn" href="${waUrl}" target="_blank" rel="noopener">Send order via WhatsApp</a></div>`;
+
+      // Optionally: clear form (commented out)
+      // orderForm.reset();
+      // updatePaymentView();
+    });
+
+    function showResult(msg, ok){
+      const el = document.getElementById('submitResult');
+      el.innerHTML = `<div class="${ok? 'success' : 'card'}">${msg}</div>`;
+    }
+
+    function resetForm(){
+      orderForm.reset();
+      updatePaymentView();
+      document.getElementById('submitResult').innerHTML = '';
+    }
+
+    // Set initial focus to home
+    document.getElementById('home').setAttribute('tabindex','-1');
+
+    // Allow clickable phone numbers: create phone link in contacts
+    const waLink = document.getElementById('waLink');
+    const fbLink = document.getElementById('fbLink');
+    // If you want facebook or whatsapp to open differently, change these anchors' hrefs.
+
+    // Accessibility: allow keyboard nav for nav buttons
+    navBtns.forEach(btn => btn.addEventListener('keydown', (e)=>{
+      if(e.key === 'ArrowDown' || e.key === 'ArrowRight') {
+        const next = btn.nextElementSibling || navBtns[0];
+        next.focus();
+      } else if(e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
+        const prev = btn.previousElementSibling || navBtns[navBtns.length-1];
+        prev.focus();
+      }
+    }));
+  </script>
+</body>
+</html>
